@@ -1,0 +1,537 @@
+/* ================= БАЗА ================= */
+
+:root {
+  --blue: #0757a6;
+  --blue-light: #0879d1;
+  --sky: #dceeff;
+  --navy: #0a2540;
+  --text: #14202e;
+  --muted: #566272;
+  --gray: #eef2f6;
+  --line: #d8e0e9;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px; /* щоб шапка не перекривала заголовок після кліку на меню */
+}
+
+body {
+  margin: 0;
+  font: 400 16px/1.6 Onest, "Segoe UI", Arial, sans-serif;
+  color: var(--text);
+}
+
+a { color: inherit; text-decoration: none; }
+svg,
+img { display: block; }
+:focus-visible { outline: 3px solid var(--blue-light); outline-offset: 3px; }
+
+/* Центральна колонка контенту */
+.container {
+  width: min(1160px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+section { padding: 96px 0; }
+
+h2 {
+  margin: 0 0 14px;
+  font-size: 42px;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.lead { margin: 0; max-width: 34em; color: var(--muted); }
+.section-head { max-width: 640px; margin-bottom: 44px; }
+
+
+/* ================= КНОПКИ ================= */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 50px;
+  padding: 0 30px;
+  background: var(--blue);
+  color: #fff;
+  font-weight: 600;
+  clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%); /* скошені краї */
+  transition: background 0.2s;
+}
+/* Щоб <button class="btn"> виглядав так само, як посилання */
+button.btn { border: 0; cursor: pointer; font: inherit; font-weight: 600; }
+.btn:hover { background: var(--blue-light); }
+
+.btn-white { background: #fff; color: var(--blue); }
+.btn-white:hover { background: var(--sky); }
+
+.btn-glass { background: rgba(255, 255, 255, 0.25); }
+.btn-glass:hover { background: rgba(255, 255, 255, 0.35); }
+
+
+/* ================= ШАПКА ================= */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+
+.header .container {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  height: 76px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-right: auto; /* штовхає меню і кнопку вправо */
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+}
+.brand img { width: 34px; height: 43px; }
+.brand small {
+  display: block;
+  margin-top: 3px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+.menu { display: flex; gap: 28px; font-size: 15px; font-weight: 600; }
+.menu a:hover { color: var(--blue-light); }
+
+.header-cta { height: 44px; }
+
+/* Іконка дзвінка і бургер: на комп'ютері приховані, показуються лише на телефоні */
+.call,
+.burger { display: none; }
+
+
+/* ================= ГОЛОВНИЙ ЕКРАН ================= */
+
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 580px;
+  padding: 0;
+  background: var(--blue);
+  color: #fff;
+  overflow: hidden;
+}
+
+.hero-text { padding: 72px 0; }
+.hero-text > * { max-width: 560px; }
+
+h1 {
+  margin: 0 0 18px;
+  font-size: 64px;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+
+.hero-text p { margin: 0 0 28px; font-size: 17px; color: #d6e6f7; }
+.hero-buttons { display: flex; gap: 12px; }
+
+/* Картинка справа зі скошеним лівим краєм */
+.hero-image {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 44%;
+  clip-path: polygon(16% 0, 100% 0, 100% 100%, 0 100%);
+}
+.hero-image img { width: 100%; height: 100%; object-fit: cover; }
+
+
+/* ================= ЦИФРИ ================= */
+
+.stats { border-bottom: 1px solid var(--line); }
+
+.stats .container { display: grid; grid-template-columns: repeat(4, 1fr); }
+
+.stat { padding: 26px 24px; border-left: 1px solid var(--line); }
+.stat:first-child { padding-left: 0; border-left: 0; }
+
+.stat strong {
+  display: block;
+  font-size: 32px;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: var(--blue);
+}
+.stat span { font-size: 13px; color: var(--muted); }
+
+
+/* ================= ПРО НАС ================= */
+
+.about .container {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr; /* картинка вужча, текст ширший */
+  gap: 64px;
+  align-items: center;
+}
+
+.about-image {
+  height: 440px;
+  overflow: hidden;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 40px) 100%, 0 100%);
+}
+.about-image img { width: 100%; height: 100%; object-fit: cover; }
+
+.about p { margin: 0 0 14px; color: var(--muted); }
+
+/* Список зі скошеними "галочками" (також використовується в блоці продукції) */
+.check-list {
+  display: grid;
+  gap: 12px;
+  margin: 24px 0 28px;
+  padding: 0;
+  list-style: none;
+}
+.check-list li,
+.product-list li { position: relative; padding-left: 26px; }
+
+.check-list li::before,
+.product-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.45em;
+  width: 10px;
+  height: 18px;
+  background: var(--blue);
+  clip-path: polygon(45% 0, 100% 0, 55% 100%, 0 100%);
+}
+
+
+/* ================= ПРОДУКЦІЯ ================= */
+
+.products { background: var(--gray); }
+
+.products-grid {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 56px;
+  align-items: start;
+}
+
+/* Велика темна картка "Фасади" */
+.product-main {
+  padding: 44px 36px 56px;
+  background: var(--navy);
+  color: #fff;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 26px), calc(100% - 26px) 100%, 0 100%);
+}
+.product-main h3 { margin: 0 0 8px; font-size: 44px; line-height: 1.1; letter-spacing: -0.03em; }
+.product-main p { margin: 0; color: #b9cde2; }
+/* Фото зверху картки, на всю її ширину */
+.product-main img { width: calc(100% + 72px); height: 260px; margin: -44px -36px 28px; object-fit: cover; }
+
+/* Решта застосувань у дві колонки */
+.product-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.product-list li { padding: 18px 0 18px 26px; border-top: 1px solid #c5d0dc; }
+.product-list li::before { top: 24px; }
+.product-list h3 { margin: 0; font-size: 18px; }
+.product-list p { margin: 2px 0 0; font-size: 14.5px; color: var(--muted); }
+
+
+/* ================= ГАЛЕРЕЯ ================= */
+
+.gallery { background: var(--navy); color: #fff; }
+.gallery .lead { color: #b9cde2; }
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+/* Квадратні плитки: фото обрізається по центру, повне видно при кліку */
+.photo { display: block; aspect-ratio: 1 / 1; overflow: hidden; background: #16395c; }
+.photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
+.photo:hover img { transform: scale(1.05); }
+
+/* Фото після перших 12 ховаються, доки не натиснути "Показати всі" */
+.gallery-grid:not(.open) .extra { display: none; }
+.gallery-more { display: flex; width: max-content; margin: 40px auto 0; }
+
+
+/* ================= ПЕРЕГЛЯД ФОТО НА ВЕСЬ ЕКРАН ================= */
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(5, 15, 28, 0.94);
+}
+.lightbox[hidden] { display: none; }
+
+.lb-img { max-width: min(92vw, 1200px); max-height: 84vh; object-fit: contain; }
+
+.lb-close,
+.lb-prev,
+.lb-next {
+  position: absolute;
+  width: 52px;
+  height: 52px;
+  border: 0;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-size: 34px;
+  line-height: 1;
+  cursor: pointer;
+}
+.lb-close:hover,
+.lb-prev:hover,
+.lb-next:hover { background: rgba(255, 255, 255, 0.25); }
+
+.lb-close { top: 20px; right: 20px; }
+.lb-prev { left: 20px; top: 50%; transform: translateY(-50%); }
+.lb-next { right: 20px; top: 50%; transform: translateY(-50%); }
+
+.lb-count { position: absolute; bottom: 20px; left: 0; right: 0; margin: 0; text-align: center; font-size: 14px; color: #b9cde2; }
+
+
+/* ================= ПЕРЕВАГИ ================= */
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px 32px;
+}
+
+/* Синя скошена смужка над кожною перевагою */
+.feature::before {
+  content: "";
+  display: block;
+  width: 36px;
+  height: 6px;
+  margin-bottom: 16px;
+  background: var(--blue);
+  clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+}
+.feature h3 { margin: 0 0 4px; font-size: 21px; letter-spacing: -0.02em; }
+.feature p { margin: 0; font-size: 15px; color: var(--muted); }
+.feature .tag { margin-bottom: 6px; font-weight: 600; }
+
+
+/* ================= ПИТАННЯ ================= */
+
+.faq { background: var(--gray); }
+
+.faq-list { max-width: 820px; border-bottom: 1px solid #c5d0dc; }
+.faq-list details { border-top: 1px solid #c5d0dc; }
+
+.faq-list summary {
+  position: relative;
+  padding: 20px 40px 20px 0;
+  list-style: none;
+  cursor: pointer;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.faq-list summary::-webkit-details-marker { display: none; }
+
+/* Стрілочка справа: вниз коли закрито, вгору коли відкрито */
+.faq-list summary::after {
+  content: "";
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  width: 11px;
+  height: 11px;
+  border: solid var(--blue);
+  border-width: 0 2px 2px 0;
+  transform: translateY(-70%) rotate(45deg);
+  transition: transform 0.2s;
+}
+.faq-list details[open] summary { color: var(--blue); }
+.faq-list details[open] summary::after { transform: translateY(-30%) rotate(-135deg); }
+
+.faq-list details p { margin: 0 0 20px; max-width: 40em; color: var(--muted); }
+
+
+/* ================= КОНТАКТИ ================= */
+
+.contact { background: var(--navy); color: #fff; }
+.contact .lead { color: #b9cde2; }
+.contact .btn { margin-top: 28px; }
+
+.contact .container {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 64px;
+  align-items: end;
+}
+
+.phone { display: block; font-size: 44px; font-weight: 700; line-height: 1.1; letter-spacing: -0.03em; }
+.mail { display: block; margin-top: 22px; font-size: 20px; font-weight: 600; }
+
+/* Підписи під телефоном і поштою */
+.contact-info span {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: #9fb6cc;
+}
+
+
+/* ================= ПІДВАЛ ================= */
+
+.footer {
+  padding: 24px 0 calc(24px + env(safe-area-inset-bottom));
+  background: #071a2e;
+  color: #9fb4ca;
+  font-size: 13px;
+}
+.footer .container { display: flex; align-items: center; justify-content: space-between; }
+.footer-links { display: flex; gap: 18px; }
+.footer-links a:hover { color: #fff; }
+
+
+/* ================= МОБІЛЬНА ВЕРСІЯ (екрани до 850px) =================
+   Усе, що нижче, діє лише на вузьких екранах і змінює десктопні стилі вище. */
+
+@media (max-width: 850px) {
+
+  /* --- Загальне --- */
+  .container { width: calc(100% - 32px); }
+  section { padding: 56px 0; }
+  h2 { font-size: 28px; }
+  .section-head { margin-bottom: 32px; }
+
+  /* --- Шапка: меню ховається, з'являються дзвінок і бургер --- */
+  .header .container { height: 64px; gap: 10px; }
+  .brand { font-size: 15px; }
+  .brand img { width: 30px; height: 38px; }
+  .header-cta { display: none; }
+
+  .call,
+  .burger {
+    display: grid;
+    place-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    cursor: pointer;
+  }
+  .call {
+    background: var(--blue);
+    color: #fff;
+    clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+  }
+  .burger { gap: 5px; background: var(--gray); }
+  .burger i { width: 20px; height: 2px; background: var(--blue); transition: transform 0.2s, opacity 0.2s; }
+
+  /* Бургер перетворюється на хрестик, коли меню відкрите */
+  .burger[aria-expanded="true"] i:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .burger[aria-expanded="true"] i:nth-child(2) { opacity: 0; }
+  .burger[aria-expanded="true"] i:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  /* Меню випадає під шапкою */
+  .menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    padding: 6px 16px 16px;
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 18px 30px rgba(10, 37, 64, 0.12);
+  }
+  .menu.open { display: flex; }
+  .menu a { padding: 15px 4px; border-bottom: 1px solid var(--line); }
+  .menu a:last-child { border: 0; }
+
+  /* --- Головний екран: текст зверху, картинка знизу --- */
+  .hero { display: block; min-height: 0; }
+  .hero-text { padding: 40px 0 36px; }
+  h1 { font-size: clamp(33px, 9.2vw, 56px); }
+
+  /* Кнопки в ряд, а на вузькому екрані переносяться одна під одну на всю ширину */
+  .hero-buttons { flex-wrap: wrap; }
+  .hero-buttons .btn { flex: 1 1 220px; }
+
+  .hero-image {
+    position: static;
+    width: 100%;
+    height: 240px;
+    clip-path: polygon(0 16%, 100% 0, 100% 100%, 0 100%);
+  }
+
+  /* --- Цифри: 2 x 2 --- */
+  .stats .container { grid-template-columns: 1fr 1fr; }
+  .stat { padding: 18px 12px 18px 0; border-left: 0; }
+  .stat:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+  .stat:nth-child(even) { padding-left: 16px; border-left: 1px solid var(--line); }
+  .stat strong { font-size: 28px; }
+
+  /* --- Про нас, продукція, контакти: колонки стають однією --- */
+  .about .container,
+  .products-grid,
+  .contact .container { grid-template-columns: 1fr; gap: 28px; }
+
+  .about-image { height: auto; aspect-ratio: 4 / 3; }
+
+  .product-main { padding: 32px 28px 40px; }
+  .product-main h3 { font-size: 34px; }
+  .product-list { grid-template-columns: 1fr; }
+
+  /* --- Переваги: 1 колонка на телефоні, 2 на планшеті --- */
+  .features { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px 40px; }
+
+  .phone { font-size: clamp(24px, 7.2vw, 44px); }
+
+  /* --- Галерея: 2 колонки, кнопки перегляду внизу --- */
+  .gallery-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .product-main img { width: calc(100% + 56px); height: 200px; margin: -32px -28px 24px; }
+
+  .lb-img { max-height: 76vh; }
+  .lb-close { top: 12px; right: 12px; }
+  .lb-prev,
+  .lb-next { top: auto; bottom: 14px; transform: none; width: 46px; height: 46px; }
+  .lb-prev { left: 16px; }
+  .lb-next { right: 16px; }
+
+  /* --- Підвал --- */
+  .footer .container { flex-direction: column; align-items: flex-start; gap: 14px; }
+}
+
+/* Для тих, хто вимкнув анімації в системі */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
